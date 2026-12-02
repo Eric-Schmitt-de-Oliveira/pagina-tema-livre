@@ -1,0 +1,111 @@
+/* ==========================================================
+   style.css — Schmitt Síndicos Profissionais
+   Ideia visual: fachada de prédio (azul-ardósia) com janelas
+   acesas (amarelo). Abordagem mobile-first.
+   ========================================================== */
+
+/* 1. Variáveis: paleta e medidas usadas em toda a página */
+:root {
+  --fachada: #23394d;   /* azul-ardósia: cor principal */
+  --janela: #f2b632;    /* amarelo das janelas acesas: destaque */
+  --papel: #f7f8f6;     /* fundo geral */
+  --concreto: #e4e7e4;  /* fundo de áreas secundárias */
+  --tinta: #1b2430;     /* cor do texto */
+  --erro: #a3221b;      /* mensagens de erro */
+  --ok: #1f6b4f;        /* resultado válido */
+  --lateral: max(1.25rem, calc((100% - 64rem) / 2)); /* margem lateral que centraliza o conteúdo */
+}
+
+/* 2. Base */
+* { box-sizing: border-box; }
+html { scroll-padding-top: 4.5rem; } /* evita o menu cobrir o destino do link */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  line-height: 1.6;
+}
+h1, h2, h3, .marca { font-family: Georgia, "Times New Roman", serif; line-height: 1.2; }
+h2 { font-size: 1.75rem; margin: 0 0 1rem; }
+h3 { font-size: 1.15rem; margin: 0 0 .5rem; }
+p { max-width: 65ch; }
+img { max-width: 100%; height: auto; }
+a { color: var(--fachada); }
+:focus-visible { outline: 3px solid var(--janela); outline-offset: 2px; } /* foco visível no teclado */
+
+/* 3. Link "Pular para o conteúdo": aparece só ao receber foco */
+.pular {
+  position: absolute; left: .5rem; top: -4rem;
+  background: var(--janela); color: var(--tinta);
+  padding: .5rem 1rem; z-index: 20;
+}
+.pular:focus { top: .5rem; }
+
+/* 4. Cabeçalho e menu */
+.topo {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--fachada); color: #fff;
+  padding: .75rem var(--lateral);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem;
+}
+.marca { margin: 0; font-size: 1.25rem; font-weight: 700; }
+.topo ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+.topo a { color: #fff; text-decoration: none; padding: .25rem 0; display: inline-block; }
+.topo a:hover { color: var(--janela); }
+
+/* 5. Seções */
+main > section { padding: 3rem var(--lateral); }
+#servicos, #contato { background: var(--concreto); }
+
+/* 6. Hero (destaque inicial): texto e ilustração lado a lado no desktop */
+.hero {
+  background: var(--fachada); color: #fff;
+  display: grid; gap: 2rem; align-items: center;
+}
+.hero h1 { font-size: clamp(1.9rem, 6vw, 3rem); margin: 0 0 1rem; }
+.hero img { border-radius: 4px; }
+
+/* 7. Botões */
+.botao {
+  display: inline-block; cursor: pointer;
+  background: var(--janela); color: var(--tinta);
+  border: 2px solid var(--janela); border-radius: 4px;
+  padding: .7rem 1.25rem; font: inherit; font-weight: 700; text-decoration: none;
+}
+.botao:hover { background: #ffc94d; }
+.botao.secundario { background: transparent; border-color: var(--fachada); color: var(--fachada); }
+
+/* 8. Cartões de serviços (lista em grade) */
+.cartoes { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.cartoes li { background: var(--papel); border-left: 6px solid var(--janela); padding: 1.25rem; }
+.cartoes img { display: block; margin-bottom: .75rem; }
+
+/* 9. Formulário do simulador */
+.campo { display: flex; flex-direction: column; gap: .25rem; max-width: 28rem; }
+label { font-weight: 700; }
+input {
+  font: inherit; padding: .6rem; border: 2px solid var(--fachada); border-radius: 4px;
+  background: #fff; color: var(--tinta); width: 100%;
+}
+input[aria-invalid="true"] { border-color: var(--erro); background: #fdf1f0; }
+small { color: #4a5563; }
+.erro { color: var(--erro); font-weight: 700; }
+.erro:empty { display: none; }
+
+/* 10. Área de resultado (só aparece quando há conteúdo) */
+main > section.resultado { padding: 1rem 1.25rem; margin: 1rem 0; background: #e6f3ed; border-left: 6px solid var(--ok); max-width: 40rem; }
+main > section.resultado:empty { display: none; }
+.resultado-valor { font-family: Georgia, serif; font-size: 1.6rem; font-weight: 700; color: var(--ok); margin: 0 0 .25rem; }
+
+/* 11. Rodapé */
+footer { background: var(--tinta); color: #fff; padding: 1.25rem var(--lateral); }
+footer p { margin: 0; }
+
+/* 12. Telas maiores: hero em duas colunas */
+@media (min-width: 48rem) {
+  .hero { grid-template-columns: 1fr 1fr; }
+}
