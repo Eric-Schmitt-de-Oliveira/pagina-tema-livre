@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Schmitt Síndicos Profissionais: gestão condominial com transparência e um simulador de taxa condominial.">
+  <title>Schmitt Síndicos Profissionais — Gestão condominial</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <p class="marca">Schmitt Síndicos</p>
+    <nav aria-label="Menu principal">
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#metodo">Como trabalhamos</a></li>
+        <li><a href="#simulador">Simulador</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" id="inicio">
+      <article>
+        <h1>Gestão condominial com transparência e harmonia</h1>
+        <p>Cuidamos do dia a dia do seu condomínio para que a convivência seja tranquila e as contas sejam claras para todos os moradores.</p>
+        <p><a class="botao" href="#simulador">Simular a taxa do meu condomínio</a></p>
+      </article>
+      <img src="img/fachada-condominio.jpg" alt="Entrada de um condomínio residencial com pórtico, portaria, portão e prédios ao fundo" width="1200" height="675">
+    </section>
+
+    <section id="servicos">
+      <h2>O que oferecemos</h2>
+      <ul class="cartoes">
+        <li>
+          <img src="img/icone-manutencao.png" alt="" width="64" height="64">
+          <h3>Plano de manutenção predial</h3>
+          <p>Cronograma de tarefas por prioridade para o prédio durar mais e gastar menos.</p>
+        </li>
+        <li>
+          <img src="img/icone-inventario.png" alt="" width="64" height="64">
+          <h3>Inventário do condomínio</h3>
+          <p>Registro de todos os bens, o que facilita a manutenção, a reposição e o planejamento financeiro.</p>
+        </li>
+        <li>
+          <img src="img/icone-custos.png" alt="" width="64" height="64">
+          <h3>Análise de custos</h3>
+          <p>Revisão de contratos e consumos para achar economias, como eficiência energética.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="metodo">
+      <h2>Como trabalhamos</h2>
+      <ol>
+        <li>Conversa inicial para entender o condomínio.</li>
+        <li>Diagnóstico de contas, contratos e conservação.</li>
+        <li>Proposta apresentada aos condôminos em assembleia.</li>
+        <li>Gestão com prestação de contas regular.</li>
+      </ol>
+      <h3>O que você recebe</h3>
+      <ul>
+        <li>Relatórios financeiros claros.</li>
+        <li>Avisos diretos para os moradores.</li>
+        <li>Atendimento personalizado.</li>
+      </ul>
+    </section>
+
+    <section id="simulador">
+      <h2>Simulador de taxa condominial</h2>
+      <p>Informe os dados do seu condomínio e veja a taxa mensal estimada por unidade. Todos os campos são obrigatórios.</p>
+      <form id="form-simulador" novalidate>
+        <p class="campo">
+          <label for="despesas">Despesas mensais do condomínio (R$)</label>
+          <input type="number" id="despesas" name="despesas" min="0" step="0.01" inputmode="decimal" required aria-describedby="ajuda-despesas erro-despesas">
+          <small id="ajuda-despesas">Água, luz, folha de pagamento, manutenção e outros gastos comuns.</small>
+          <span class="erro" id="erro-despesas" role="alert"></span>
+        </p>
+        <p class="campo">
+          <label for="unidades">Número de unidades</label>
+          <input type="number" id="unidades" name="unidades" min="1" max="1000" step="1" inputmode="numeric" required aria-describedby="ajuda-unidades erro-unidades">
+          <small id="ajuda-unidades">Número inteiro, de 1 a 1000.</small>
+          <span class="erro" id="erro-unidades" role="alert"></span>
+        </p>
+        <p class="campo">
+          <label for="reserva">Fundo de reserva (%)</label>
+          <input type="number" id="reserva" name="reserva" min="0" max="30" step="0.1" inputmode="decimal" required aria-describedby="ajuda-reserva erro-reserva">
+          <small id="ajuda-reserva">Percentual somado às despesas, de 0 a 30.</small>
+          <span class="erro" id="erro-reserva" role="alert"></span>
+        </p>
+        <p>
+          <button type="submit" class="botao">Calcular taxa</button>
+          <button type="reset" class="botao secundario">Limpar</button>
+        </p>
+      </form>
+      <section id="resultado" class="resultado" aria-live="polite" aria-label="Resultado do cálculo"></section>
+    </section>
+
+    <section id="contato">
+      <h2>Contato</h2>
+      <address>
+        <p>Rua Exemplo, 123 — Centro, Joinville — SC</p>
+        <p>E-mail: <a href="mailto:contato@exemplo.com.br">contato@exemplo.com.br</a></p>
+        <p>Telefone: <a href="tel:+5547999990000">(47) 99999-0000</a></p>
+      </address>
+    </section>
+  </main>
+
+  <footer>
+    <p>Projeto escolar com dados fictícios — Eric Schmitt de Oliveira — Turma T TDSEM25M1/M3 — 2026</p>
+  </footer>
+</body>
+</html>
